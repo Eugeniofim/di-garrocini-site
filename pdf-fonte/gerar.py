@@ -9,7 +9,7 @@ SITE = os.path.dirname(AQUI)
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 # Preencha quando tiver. Vazio = o PDF mostra só o endereço do site.
-CONTATO = {"whatsapp": "", "email": "", "nome": ""}
+CONTATO = {"whatsapp": "(41) 99156-6444", "email": "", "nome": "Eugênio Fim"}
 
 def le(p): return open(os.path.join(AQUI, p), encoding="utf-8").read()
 
@@ -18,17 +18,24 @@ def bloco_contato():
     if CONTATO["nome"]: linhas.append(f'<p><strong>{CONTATO["nome"]}</strong></p>')
     if CONTATO["whatsapp"]:
         num = re.sub(r"\D", "", CONTATO["whatsapp"])
+        if len(num) <= 11: num = "55" + num
         linhas.append(f'<p>WhatsApp: <a href="https://wa.me/{num}">{CONTATO["whatsapp"]}</a></p>')
     if CONTATO["email"]: linhas.append(f'<p>E-mail: <a href="mailto:{CONTATO["email"]}">{CONTATO["email"]}</a></p>')
     linhas.append('<p>Disco, vídeo, fotos e rider técnico: <a href="https://digarrocini.tiartes.com.br/#shows" style="border-bottom:.2mm solid #d61f8e">digarrocini.tiartes.com.br</a></p>')
     return "\n".join(linhas)
+
+def contato_curto():
+    if not CONTATO["whatsapp"]: return ""
+    num = re.sub(r"\D", "", CONTATO["whatsapp"])
+    if len(num) <= 11: num = "55" + num
+    return f' Dúvidas técnicas e contratação: <strong>{CONTATO["nome"]}</strong>, WhatsApp <a href="https://wa.me/{num}" style="border-bottom:.2mm solid #c0187f">{CONTATO["whatsapp"]}</a>.'
 
 def monta(modo):
     h = le("apresentacao.html")
     if modo == "rider":
         h = re.sub(r"<!--@COMPLETO-->.*?<!--@/COMPLETO-->", "", h, flags=re.S)
     qr = re.sub(r"<\?xml.*?\?>", "", le("qr-site.svg"))
-    h = h.replace("{{QR}}", qr).replace("{{PALCO}}", le("palco.svg")).replace("{{CONTATO}}", bloco_contato())
+    h = h.replace("{{QR}}", qr).replace("{{PALCO}}", le("palco.svg")).replace("{{CONTATO}}", bloco_contato()).replace("{{CONTATO_CURTO}}", contato_curto())
     return h
 
 def pdf(modo, saida):

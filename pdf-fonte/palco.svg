@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610" class="palco-svg" role="img" aria-labelledby="palco-t palco-d">
+<title id="palco-t">Mapa de palco do quarteto de Di Garrocini</title>
+<desc id="palco-d">Visto de cima, com o público embaixo. Di Garrocini no centro, à frente, com voz e violão. Guitarra à esquerda com dois amplificadores limpos e a pedaleira em L e R. Baixo à direita com amplificador. Bateria ao fundo, no centro. Suporte de teclado opcional entre a bateria e o baixo. Quatro monitores de chão.</desc>
+<style>
+.palco-svg{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.palco-svg .p-pl{fill:var(--p-palco,#0b1a12);stroke:var(--p-ink,#eee6d2);stroke-width:1.6}
+.palco-svg .p-tx{fill:var(--p-ink,#eee6d2);font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+.palco-svg .p-tg{font-size:17px;font-weight:600;letter-spacing:.06em}
+.palco-svg .p-ts{font-size:11px;opacity:.78;letter-spacing:.08em}
+.palco-svg .p-c{text-anchor:middle}
+.palco-svg .p-ln{fill:none;stroke:var(--p-ink,#eee6d2);stroke-width:1.5}
+.palco-svg .p-ds{fill:none;stroke:var(--p-ink,#eee6d2);stroke-width:1.2;stroke-dasharray:6 5;opacity:.7}
+.palco-svg .p-eq{fill:var(--p-eq,#14281c);stroke:var(--p-ink,#eee6d2);stroke-width:1.5}
+.palco-svg .p-ac{fill:var(--p-acc,#d61f8e);stroke:none}
+.palco-svg .p-ao{fill:none;stroke:var(--p-acc,#d61f8e);stroke-width:2.4}
+.palco-svg .p-en{fill:#ffb02e;stroke:#6b4300;stroke-width:1}
+.palco-svg .p-ps{fill:var(--p-ink,#eee6d2);stroke:none}
+.palco-svg .p-mt{fill:#05110b;font-size:12px;font-weight:600;text-anchor:middle}
+</style>
+
+<!-- palco -->
+<rect class="p-pl" x="30" y="20" width="900" height="500" rx="8"/>
+<text class="p-tx p-c" x="480" y="46">fundo do palco</text>
+
+<!-- BATERIA (fundo, centro) -->
+<rect class="p-ds" x="372" y="64" width="216" height="186" rx="6"/>
+<text class="p-tx p-ts" x="480" y="80" text-anchor="middle" style="font-size:10px">praticável 2 × 2 m (opcional)</text>
+<ellipse class="p-eq" cx="480" cy="206" rx="34" ry="21"/>
+<circle class="p-eq" cx="446" cy="160" r="14"/>
+<circle class="p-eq" cx="408" cy="151" r="10"/>
+<circle class="p-eq" cx="468" cy="130" r="13"/>
+<circle class="p-eq" cx="502" cy="130" r="13"/>
+<circle class="p-eq" cx="545" cy="168" r="18"/>
+<circle class="p-ds" cx="428" cy="105" r="21"/>
+<circle class="p-ds" cx="548" cy="112" r="23"/>
+<circle class="p-ac" cx="480" cy="104" r="12"/>
+<text class="p-tx p-tg p-c" x="480" y="272">Bateria</text>
+<text class="p-tx p-ts p-c" x="480" y="289">Ricardo Vella</text>
+
+<!-- TECLADO (opcional) -->
+<rect class="p-ds" x="626" y="164" width="116" height="40" rx="4"/>
+<text class="p-tx p-ts p-c" x="684" y="182" style="font-size:10px">suporte de teclado</text>
+<text class="p-tx p-ts p-c" x="684" y="196" style="font-size:9px">(opcional)</text>
+<text class="p-tx p-ts p-c" x="684" y="222" style="font-size:9px">2 DI + energia</text>
+
+<!-- GUITARRA (esquerda) -->
+<rect class="p-eq" x="86" y="108" width="74" height="58" rx="4"/><text class="p-mt" style="fill:var(--p-ink,#eee6d2)" x="123" y="141">AMP 1</text>
+<rect class="p-eq" x="176" y="108" width="74" height="58" rx="4"/><text class="p-mt" style="fill:var(--p-ink,#eee6d2)" x="213" y="141">AMP 2</text>
+<text class="p-tx p-ts p-c" x="168" y="96" style="font-size:10px">2 amps guitarra · limpos</text>
+<circle class="p-ao" cx="205" cy="300" r="25"/><circle class="p-ac" cx="205" cy="300" r="7"/>
+<rect class="p-eq" x="148" y="352" width="116" height="30" rx="4"/><text class="p-mt" style="fill:var(--p-ink,#eee6d2)" x="206" y="372">PEDALEIRA L/R</text>
+<text class="p-tx p-tg p-c" x="205" y="248">Guitarra</text>
+<text class="p-tx p-ts p-c" x="205" y="265">Eugênio Fim</text>
+<circle class="p-ln" cx="262" cy="326" r="5"/><line class="p-ln" x1="262" y1="331" x2="262" y2="346"/>
+<text class="p-tx p-ts" x="272" y="330" style="font-size:10px">voz</text>
+
+<!-- BAIXO (direita) -->
+<rect class="p-eq" x="828" y="130" width="78" height="64" rx="4"/><text class="p-mt" style="fill:var(--p-ink,#eee6d2)" x="867" y="166">AMP BAIXO</text>
+<circle class="p-ao" cx="755" cy="300" r="25"/><circle class="p-ac" cx="755" cy="300" r="7"/>
+<rect class="p-eq" x="804" y="296" width="28" height="22" rx="3"/><text class="p-mt" style="fill:var(--p-ink,#eee6d2);font-size:10px" x="818" y="311">DI</text>
+<text class="p-tx p-tg p-c" x="755" y="248">Baixo</text>
+<circle class="p-ln" cx="700" cy="326" r="5"/><line class="p-ln" x1="700" y1="331" x2="700" y2="346"/>
+<text class="p-tx p-ts" x="654" y="330" style="font-size:10px">voz</text>
+
+<!-- DI GARROCINI (centro, à frente) -->
+<circle class="p-ao" cx="480" cy="374" r="28"/><circle class="p-ac" cx="480" cy="374" r="8"/>
+<ellipse class="p-ln" cx="425" cy="378" rx="16" ry="11" transform="rotate(-25 425 378)"/><line class="p-ln" x1="437" y1="373" x2="456" y2="365"/>
+<circle class="p-ln" cx="480" cy="424" r="5"/><line class="p-ln" x1="480" y1="429" x2="480" y2="446"/>
+<rect class="p-eq" x="528" y="368" width="28" height="22" rx="3"/><text class="p-mt" style="fill:var(--p-ink,#eee6d2);font-size:10px" x="542" y="383">DI</text>
+<text class="p-tx p-tg p-c" x="480" y="338">Di Garrocini</text>
+<text class="p-tx p-ts p-c" x="480" y="311" style="font-size:10px">voz + violão</text>
+
+<!-- MONITORES -->
+<g><path class="p-eq" d="M452 466 L508 466 L498 488 L462 488 Z"/><text class="p-mt" style="fill:var(--p-ink,#eee6d2)" x="480" y="482">M1</text></g>
+<g><path class="p-eq" d="M178 424 L234 424 L224 446 L188 446 Z"/><text class="p-mt" style="fill:var(--p-ink,#eee6d2)" x="206" y="440">M2</text></g>
+<g><path class="p-eq" d="M727 424 L783 424 L773 446 L737 446 Z"/><text class="p-mt" style="fill:var(--p-ink,#eee6d2)" x="755" y="440">M3</text></g>
+<g><path class="p-eq" d="M356 218 L396 218 L390 236 L362 236 Z"/><text class="p-mt" style="fill:var(--p-ink,#eee6d2);font-size:10px" x="376" y="231">M4</text></g>
+
+<!-- ENERGIA -->
+<rect class="p-en" x="92" y="196" width="16" height="16" rx="2"/>
+<rect class="p-en" x="258" y="196" width="16" height="16" rx="2"/>
+<rect class="p-en" x="600" y="62" width="16" height="16" rx="2"/>
+<rect class="p-en" x="914" y="226" width="16" height="16" rx="2" transform="translate(-30 0)"/>
+<rect class="p-en" x="574" y="402" width="16" height="16" rx="2"/>
+
+<text class="p-tx p-ts" x="52" y="506" style="font-size:10.5px">palco mínimo recomendado · 6 m de largura × 4 m de profundidade</text>
+
+<!-- PÚBLICO e MESA -->
+<text class="p-tx p-c" x="480" y="560" style="letter-spacing:.5em">público</text>
+<line class="p-ds" x1="60" y1="540" x2="900" y2="540"/>
+<rect class="p-eq" x="432" y="574" width="96" height="26" rx="3"/><text class="p-mt" style="fill:var(--p-ink,#eee6d2);font-size:10.5px" x="480" y="591">MESA (FOH)</text>
+</svg>

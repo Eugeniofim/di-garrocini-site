@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Di Garrocini · Pegadas na Trilha · Apresentação para shows</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,500&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+:root{--noite:#050b08;--musgo:#0b1a12;--mata:#153021;--liquen:#c4e3a2;--fucsia:#d61f8e;--ambar:#ff9f3c;--osso:#eee6d2;--papel:#f1ecdc;--tinta:#14231a;
+ --display:"Bodoni Moda","Didot",Georgia,serif;--texto:"Newsreader",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:var(--texto);font-size:10.6pt;line-height:1.5;color:var(--osso);background:var(--noite)}
+a{color:inherit;text-decoration:none}
+.pg{position:relative;width:210mm;height:297mm;overflow:hidden;page-break-after:always;break-after:page;padding:16mm 16mm 14mm}
+.pg:last-child{page-break-after:auto;break-after:auto}
+.dk{background:radial-gradient(ellipse 80% 55% at 85% 0%,#2a0f2a 0,transparent 70%),radial-gradient(ellipse 70% 50% at 0% 100%,#123122 0,transparent 70%),var(--noite);color:var(--osso)}
+.lt{background:var(--papel);color:var(--tinta);--p-ink:#14231a;--p-palco:#f7f3e6;--p-eq:#e4dcc2;--p-acc:#c0187f}
+.mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.24em;font-size:7.4pt}
+.eyebrow{font-family:var(--mono);text-transform:uppercase;letter-spacing:.3em;font-size:7.6pt;color:var(--liquen);display:flex;align-items:center;gap:3mm}
+.eyebrow::before{content:"";width:10mm;height:.3mm;background:currentColor;opacity:.7}
+.lt .eyebrow{color:#9c1366}
+h1,h2,h3{font-family:var(--display);font-weight:400}
+.topo{position:absolute;left:16mm;right:16mm;top:11mm;display:flex;justify-content:space-between;font-family:var(--mono);font-size:6.8pt;letter-spacing:.24em;text-transform:uppercase;opacity:.75}
+.pe{position:absolute;left:16mm;right:16mm;bottom:9mm;display:flex;justify-content:space-between;font-family:var(--mono);font-size:6.8pt;letter-spacing:.2em;text-transform:uppercase;opacity:.7}
+.pe a{border-bottom:.2mm solid currentColor}
+em.f{font-style:italic;color:var(--fucsia)}
+.lt em.f{color:#c0187f}
+
+/* 1 capa */
+.capa{padding:0}
+.capa .foto{position:absolute;inset:0;background:url(../img/retrato-galhos.jpg) 38% 20%/cover;filter:saturate(1.1)}
+.capa .veu{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,11,8,.88) 0%,rgba(5,11,8,.15) 28%,rgba(5,11,8,.35) 52%,rgba(5,11,8,.96) 84%,#050b08 100%),radial-gradient(ellipse 70% 40% at 80% 20%,rgba(214,31,142,.35),transparent 70%)}
+.capa .c-topo{position:absolute;left:16mm;right:16mm;top:14mm;display:flex;justify-content:space-between;align-items:flex-start}
+.capa .c-fim{position:absolute;left:16mm;right:16mm;bottom:14mm}
+.capa .nome{font-family:var(--mono);letter-spacing:.55em;text-transform:uppercase;font-size:9pt;color:var(--liquen);margin-bottom:5mm}
+.capa h1{font-style:italic;font-size:70pt;line-height:.9;letter-spacing:-.02em}
+.capa h1 span{display:block}
+.capa h1 .b{padding-left:14mm;background:linear-gradient(95deg,#d61f8e 5%,#ff9f3c 90%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:3mm}
+.capa .sub{margin-top:6mm;font-size:12.5pt;max-width:120mm;color:rgba(238,230,210,.88)}
+.capa .links{margin-top:9mm;display:flex;align-items:flex-end;gap:8mm}
+.capa .links .l{display:grid;gap:2.2mm}
+.capa .links a{font-family:var(--mono);font-size:8pt;letter-spacing:.14em;text-transform:uppercase;border:.25mm solid rgba(238,230,210,.55);padding:2.4mm 4mm;border-radius:10mm;display:inline-block;width:max-content}
+.capa .links a.pri{background:var(--fucsia);border-color:var(--fucsia);color:#fff}
+.capa .qr{width:25mm;height:25mm;margin-left:auto}
+.capa .qr svg{width:100%;height:100%;display:block;border-radius:1.5mm}
+.capa .qrl{font-family:var(--mono);font-size:6pt;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin-top:1.5mm;opacity:.75}
+.capa .sel{width:14mm;height:14mm;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff9 0,transparent 22%),radial-gradient(circle,#8b2ccf 0,#2a0d44 70%);box-shadow:0 0 6mm rgba(214,31,142,.7)}
+
+/* 2 quem é */
+.quem{display:grid;grid-template-columns:1fr 78mm;gap:12mm;margin-top:14mm;height:236mm}
+.quem h2{font-size:38pt;line-height:.95;margin:5mm 0 8mm}
+.quem p{margin-bottom:4.2mm;color:rgba(238,230,210,.92)}
+.quem .cit{margin-top:8mm;padding-left:5mm;border-left:.8mm solid var(--fucsia);font-family:var(--display);font-style:italic;font-size:15pt;line-height:1.25}
+.quem .fig{position:relative;align-self:stretch}
+.quem .fig .im{position:absolute;inset:0 0 22mm 0;background:url(../img/retrato-flores.jpg) 40% 20%/cover;border-radius:2mm;box-shadow:0 0 0 .3mm rgba(196,227,162,.35)}
+.quem .fig::before{content:"";position:absolute;inset:-3mm 3mm 19mm -3mm;border:.3mm solid rgba(214,31,142,.65);border-radius:3mm;transform:rotate(-1.6deg)}
+.quem .fig .leg{position:absolute;left:0;right:0;bottom:0;font-family:var(--mono);font-size:6.6pt;letter-spacing:.16em;text-transform:uppercase;opacity:.7}
+
+/* 3 disco e banda */
+.disco h2{font-size:40pt;line-height:.92;font-style:italic;margin:4mm 0 4mm}
+.disco .lead{font-size:12pt;max-width:150mm;color:rgba(238,230,210,.92)}
+.fatos{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin:6mm 0 6mm}
+.fato{border-top:.3mm solid rgba(196,227,162,.5);padding-top:3mm}
+.fato b{display:block;font-family:var(--display);font-size:26pt;font-weight:400;line-height:1;color:var(--fucsia)}
+.fato span{font-family:var(--mono);font-size:6.8pt;letter-spacing:.18em;text-transform:uppercase;opacity:.85;display:block;margin-top:2mm;line-height:1.5}
+.disco .dois{display:grid;grid-template-columns:1.15fr 1fr;gap:8mm;align-items:start}
+.disco .dois img{width:100%;border-radius:2mm;display:block;aspect-ratio:16/10;object-fit:cover}
+.disco .dois .leg{font-family:var(--mono);font-size:6.4pt;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-top:2mm}
+.disco ul{list-style:none;display:grid;gap:3.2mm}
+.disco li{display:grid;grid-template-columns:5mm 1fr;gap:3mm;font-size:10.4pt;line-height:1.4}
+.disco li::before{content:"";width:2.4mm;height:2.4mm;border-radius:50%;background:var(--fucsia);margin-top:2mm}
+.banda{margin-top:6mm}
+.banda h3{font-size:22pt;font-style:italic;margin:3mm 0 5mm}
+.b-topo{display:flex;justify-content:space-between;align-items:center;gap:6mm}
+.b-logo{width:34mm;height:34mm;border-radius:50%;object-fit:cover}
+.membros{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm}
+.membro{background:rgba(238,230,210,.06);border:.25mm solid rgba(196,227,162,.25);border-radius:2mm;padding:4mm}
+.membro .fn{font-family:var(--mono);font-size:6.4pt;letter-spacing:.2em;text-transform:uppercase;color:var(--liquen)}
+.membro b{display:block;font-family:var(--display);font-weight:400;font-size:13pt;line-height:1.15;margin-top:1.6mm}
+.banda .nota{margin-top:5mm;font-size:9.6pt;color:rgba(238,230,210,.8)}
+
+/* 4 vídeo, fotos, contato */
+.vid h2{font-size:30pt;line-height:.95;margin:4mm 0 5mm}
+.vid .player{display:block;position:relative;border-radius:2mm;overflow:hidden}
+.vid .player img{width:100%;aspect-ratio:2/1;object-fit:cover;display:block}
+.vid .player .pl{position:absolute;left:50%;top:50%;width:22mm;height:22mm;margin:-11mm;border-radius:50%;background:var(--fucsia);display:grid;place-items:center;border:.6mm solid rgba(255,255,255,.85)}
+.vid .player .pl::after{content:"";margin-left:2mm;border-left:7mm solid #fff;border-top:4.2mm solid transparent;border-bottom:4.2mm solid transparent}
+.vid .tit{margin-top:3mm;display:flex;justify-content:space-between;gap:6mm;align-items:baseline}
+.vid .tit b{font-family:var(--display);font-weight:400;font-size:13pt;font-style:italic}
+.vid .tit a{font-family:var(--mono);font-size:7pt;letter-spacing:.16em;text-transform:uppercase;border-bottom:.2mm solid var(--fucsia);white-space:nowrap}
+.fotos{margin-top:7mm}
+.fotos h3{font-size:20pt;font-style:italic;margin:3mm 0 4mm}
+.fotos .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.fotos .gr a{display:block;position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:2mm}
+.fotos .gr img{width:100%;height:100%;object-fit:cover;display:block}
+.fotos .dl{margin-top:4mm;display:flex;flex-wrap:wrap;gap:3mm}
+.btn{display:inline-block;font-family:var(--mono);font-size:7.4pt;letter-spacing:.14em;text-transform:uppercase;border:.25mm solid rgba(238,230,210,.55);padding:2.4mm 4.2mm;border-radius:10mm}
+.btn.pri{background:var(--fucsia);border-color:var(--fucsia);color:#fff}
+.pg.vid{display:flex;flex-direction:column}
+.contato{margin-top:auto;margin-bottom:6mm;display:grid;grid-template-columns:1fr 28mm;gap:8mm;align-items:end;padding-top:6mm;border-top:.3mm solid rgba(196,227,162,.4)}
+.contato h3{font-size:22pt;font-style:italic;margin:2mm 0 3mm}
+.contato p{font-size:10pt;margin-bottom:1.6mm}
+.contato .qr{width:28mm}.contato .qr svg{width:100%;display:block;border-radius:1.5mm}
+.contato .qrl{font-family:var(--mono);font-size:6pt;letter-spacing:.18em;text-transform:uppercase;text-align:center;margin-top:1.5mm;opacity:.75}
+
+/* 5 palco */
+.rd h2{font-size:34pt;line-height:.95;margin:4mm 0 3mm}
+.rd .intro{font-size:10pt;max-width:165mm;margin-bottom:5mm}
+.palco-wrap{border:.3mm solid rgba(20,35,26,.35);border-radius:2mm;padding:3mm;background:#fbf8ee}
+.palco-wrap svg{width:100%;height:auto;display:block}
+.fluxo{margin-top:6mm;padding:4mm 5mm;border:.3mm solid rgba(20,35,26,.35);border-radius:2mm;background:#fbf8ee;font-size:9.4pt;line-height:1.45}
+.fluxo b{display:block;font-family:var(--mono);font-weight:600;text-transform:uppercase;letter-spacing:.2em;font-size:7pt;color:#9c1366;margin-bottom:1.6mm}
+.leg5{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm 6mm;margin-top:5mm;font-size:8.8pt;line-height:1.4}
+.leg5 div{display:grid;grid-template-columns:7mm 1fr;gap:2mm;align-items:start}
+.leg5 b{font-family:var(--mono);font-weight:600;font-size:7.6pt;color:#9c1366}
+.sw{display:inline-block;width:5mm;height:5mm;border-radius:1mm}
+
+/* 6 input list */
+table{width:100%;border-collapse:collapse;font-size:8.6pt;margin-top:4mm}
+th{font-family:var(--mono);font-weight:600;text-transform:uppercase;letter-spacing:.14em;font-size:6.6pt;text-align:left;padding:2mm 2mm;border-bottom:.5mm solid var(--tinta);color:#9c1366}
+td{padding:1.65mm 2mm;border-bottom:.2mm solid rgba(20,35,26,.25);vertical-align:top;line-height:1.3}
+td.n{font-family:var(--mono);font-weight:600;width:9mm}
+tr.op td{opacity:.72;font-style:italic}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:9mm;margin-top:6mm}
+.cols h3{font-family:var(--mono);text-transform:uppercase;letter-spacing:.22em;font-size:7.4pt;font-weight:600;color:#9c1366;margin-bottom:2.4mm}
+.cols ul{list-style:none;display:grid;gap:1.6mm;font-size:9pt;line-height:1.35}
+.cols li{display:grid;grid-template-columns:4mm 1fr}
+.cols li::before{content:"•";color:#c0187f;font-weight:700}
+.aviso{margin-top:5mm;padding:3mm 4mm;border-left:.8mm solid #c0187f;background:rgba(192,24,127,.07);font-size:8.8pt;line-height:1.4}
+</style></head>
+<body>
+
+<!--@COMPLETO-->
+<!-- 1 CAPA -->
+<section class="pg capa dk">
+  <div class="foto"></div><div class="veu"></div>
+  <div class="c-topo"><span class="mono">Apresentação para shows e festivais · 2026</span></div>
+  <div class="c-fim">
+    <div class="nome">Di Garrocini e Tarja Verde</div>
+    <h1><span>Pegadas</span><span class="b">na Trilha</span></h1>
+    <p class="sub">Cantora e compositora paranaense, em quarteto. Música autoral, poesia e o litoral do Paraná, ao vivo.</p>
+    <div class="links">
+      <div class="l">
+        <a class="pri" href="https://digarrocini.tiartes.com.br/">Ouvir o disco · site</a>
+        <a href="https://www.youtube.com/watch?v=NPCf22SojLU">Assistir ao vídeo · YouTube</a>
+        <a href="https://digarrocini.tiartes.com.br/#shows">Mapa de palco e rider técnico</a>
+      </div>
+      <div><div class="qr">{{QR}}</div><div class="qrl">digarrocini.tiartes.com.br</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 QUEM É -->
+<section class="pg dk">
+  <div class="topo"><span>Di Garrocini e Tarja Verde · Pegadas na Trilha</span><span>Quem é</span></div>
+  <div class="quem">
+    <div>
+      <span class="eyebrow">Release</span>
+      <h2>Quem <em class="f">caminha</em></h2>
+      <p>Di Garrocini, grande cantora e compositora paranaense, é uma artista que vive e respira a música autoral. Multi-talentosa, ela é mãe, musicista, médica veterinária e uma mulher de fibra que abraça cada desafio com a mesma paixão que coloca em suas composições. Nascida no interior do Paraná e moradora de Pontal do Paraná há mais de cinco anos, Di encontrou no litoral um cenário mágico que impulsiona sua inspiração e criatividade.</p>
+      <p>“Pegadas na Trilha” é o reflexo de sua jornada pessoal e musical, onde cada composição revela as emoções, sonhos e experiências que ela transforma em canção. Suas letras são profundas e envolventes, levando o ouvinte a um universo poético e musical único. Para Di, cada melodia é uma forma de expressão, uma maneira de celebrar a vida e compartilhar o encanto desse lugar inspirador que ela chama de lar.</p>
+      <div class="cit">Em cada apresentação, Di Garrocini deixa sua marca e convida o público a seguir suas pegadas nessa trilha de música e poesia.</div>
+    </div>
+    <div class="fig"><div class="im"></div><div class="leg">Di Garrocini · foto de divulgação</div></div>
+  </div>
+  <div class="pe"><span>Release oficial</span><a href="https://digarrocini.tiartes.com.br/">digarrocini.tiartes.com.br</a></div>
+</section>
+
+<!-- 3 DISCO E BANDA -->
+<section class="pg dk disco">
+  <div class="topo"><span>Di Garrocini e Tarja Verde · Pegadas na Trilha</span><span>O novo disco</span></div>
+  <div style="margin-top:9mm"><span class="eyebrow">Lançamento em breve</span></div>
+  <h2>Pegadas<br>na <em class="f">Trilha</em></h2>
+  <p class="lead">O novo trabalho de Di Garrocini reúne quatro canções inéditas, gravadas ao vivo no Estúdio Fernando Lobo, com direção musical de Eugênio Fim. A primeira faixa já pode ser ouvida no site.</p>
+  <div class="fatos">
+    <div class="fato"><b>4</b><span>canções<br>inéditas</span></div>
+    <div class="fato"><b>1</b><span>videoclipe em<br>Pontal do Paraná</span></div>
+    <div class="fato"><b>ao vivo</b><span>gravado em banda,<br>no estúdio</span></div>
+    <div class="fato"><b>2026</b><span>Spotify · YouTube<br>em breve</span></div>
+  </div>
+  <div class="dois">
+    <div><img src="../img/estudio-sala.jpg" alt=""><div class="leg">Gravação ao vivo · Estúdio Fernando Lobo</div></div>
+    <ul>
+      <li><span><b>Direção musical:</b> Eugênio Fim.</span></li>
+      <li><span><b>Bateria:</b> Ricardo Vella.</span></li>
+      <li><span><b>Videoclipe:</b> locações de Pontal do Paraná, com direção de Rodrigo Ayres.</span></li>
+      <li><span><b>Ouça agora:</b> <a href="https://digarrocini.tiartes.com.br/#disco" style="border-bottom:.2mm solid var(--fucsia)">Bruxa, no player do site</a>, com letra e cifra para folhear.</span></li>
+    </ul>
+  </div>
+  <div class="banda">
+    <div class="b-topo"><div><span class="eyebrow">No palco</span>
+    <h3>Di Garrocini <em class="f">e Tarja Verde</em></h3></div>
+    <img class="b-logo" src="../img/tarja-verde-logo.jpg" alt="Logo da banda Tarja Verde"></div>
+    <div class="membros">
+      <div class="membro"><span class="fn">voz e violão</span><b>Di Garrocini</b></div>
+      <div class="membro"><span class="fn">guitarra</span><b>Eugênio Fim</b></div>
+      <div class="membro"><span class="fn">baixo</span><b>Baixo</b></div>
+      <div class="membro"><span class="fn">bateria</span><b>Ricardo Vella</b></div>
+    </div>
+    <p class="nota">Quem acompanha a Di no palco é a banda <strong>Tarja Verde</strong>, com <strong>Ricardo Vella</strong> e <strong>Eugênio Fim</strong>. O videoclipe está na próxima página.</p>
+  </div>
+  <div class="pe"><span>Pegadas na Trilha · 2026</span><a href="https://digarrocini.tiartes.com.br/#disco">ouvir e baixar</a></div>
+</section>
+
+<!-- 4 VÍDEO, FOTOS E CONTATO -->
+<section class="pg dk vid">
+  <div class="topo"><span>Di Garrocini e Tarja Verde · Pegadas na Trilha</span><span>Vídeo e fotos</span></div>
+  <div style="margin-top:9mm"><span class="eyebrow">Veja a banda</span></div>
+  <h2>Em <em class="f">cena</em></h2>
+  <a class="player" href="https://www.youtube.com/watch?v=NPCf22SojLU"><img src="../img/video-capa.jpg" alt=""><span class="pl"></span></a>
+  <div class="tit"><b>Mofo do Mundo · videoclipe oficial da banda Tarja Verde</b><a href="https://www.youtube.com/watch?v=NPCf22SojLU">Assistir no YouTube</a></div>
+  <div class="fotos">
+    <span class="eyebrow">Imprensa</span>
+    <h3>Fotos para download</h3>
+    <div class="gr">
+      <a href="https://digarrocini.tiartes.com.br/fotos/di-garrocini-01-flores.jpg"><img src="../fotos/di-garrocini-01-flores.jpg" alt=""></a>
+      <a href="https://digarrocini.tiartes.com.br/fotos/di-garrocini-02-galhos.jpg"><img src="../fotos/di-garrocini-02-galhos.jpg" alt=""></a>
+      <a href="https://digarrocini.tiartes.com.br/fotos/di-garrocini-03-flor.jpg"><img src="../fotos/di-garrocini-03-flor.jpg" alt=""></a>
+    </div>
+    <div class="dl">
+      <a class="btn pri" href="https://digarrocini.tiartes.com.br/fotos/di-garrocini-fotos.zip">Baixar todas as fotos (ZIP)</a>
+      <a class="btn" href="https://digarrocini.tiartes.com.br/#fotos">Ver a galeria no site</a>
+    </div>
+  </div>
+  <div class="contato">
+    <div>
+      <span class="eyebrow">Contratação</span>
+      <h3>Vamos levar essa trilha ao seu palco</h3>
+      {{CONTATO}}
+    </div>
+    <div><div class="qr">{{QR}}</div><div class="qrl">abrir o site</div></div>
+  </div>
+</section>
+<!--@/COMPLETO-->
+
+<!--@RIDER-->
+<!-- 5 MAPA DE PALCO -->
+<section class="pg lt rd">
+  <div class="topo" style="opacity:.6"><span>Di Garrocini e Tarja Verde · Pegadas na Trilha</span><span>Rider técnico · 1/2</span></div>
+  <div style="margin-top:9mm"><span class="eyebrow">Mapa de palco</span></div>
+  <h2>Quarteto, <em class="f">visto de cima</em></h2>
+  <p class="intro">Di Garrocini ao centro, à frente, com voz e violão. Guitarra à esquerda, baixo à direita e bateria ao fundo, no centro. O público fica na parte de baixo do desenho.</p>
+  <div class="palco-wrap">{{PALCO}}</div>
+  <div class="leg5">
+    <div><b>M1–M4</b><span>Monitores de chão: M1 Di, M2 guitarra, M3 baixo, M4 bateria.</span></div>
+    <div><b>DI</b><span>Caixas diretas (violão, baixo e teclado). A pedaleira usa 2 DI, canais L e R.</span></div>
+    <div><b><span class="sw" style="background:#ffb02e"></span></b><span>Pontos de energia, perto de cada posição.</span></div>
+  </div>
+  <div class="fluxo"><b>Como a guitarra chega ao som</b>
+    <p>A pedaleira sai em <strong>L</strong> e <strong>R</strong>. Cada saída vai para uma DI (canais 9 e 10 da mesa) e para um dos 2 amplificadores limpos no palco, que servem de som de palco. Com apenas 1 amplificador, ele recebe o L.</p></div>
+  <div class="pe"><span>Rider técnico · Di Garrocini</span><a href="https://digarrocini.tiartes.com.br/#shows">digarrocini.tiartes.com.br/#shows</a></div>
+</section>
+
+<!-- 6 INPUT LIST -->
+<section class="pg lt rd">
+  <div class="topo" style="opacity:.6"><span>Di Garrocini e Tarja Verde · Pegadas na Trilha</span><span>Rider técnico · 2/2</span></div>
+  <div style="margin-top:9mm"><span class="eyebrow">Input list</span></div>
+  <h2>16 canais <em class="f">e backline</em></h2>
+  <table>
+    <tr><th>CH</th><th>Fonte</th><th>Captação sugerida</th><th>Observação</th></tr>
+    <tr><td class="n">1</td><td>Bumbo</td><td>Microfone de bumbo (tipo Beta 52 ou D112)</td><td>Pedestal baixo</td></tr>
+    <tr><td class="n">2</td><td>Caixa</td><td>Dinâmico (tipo SM57)</td><td></td></tr>
+    <tr><td class="n">3</td><td>Tom</td><td>Dinâmico de tom (tipo e604 ou SM57)</td><td></td></tr>
+    <tr><td class="n">4</td><td>Surdo</td><td>Dinâmico de tom (tipo e604 ou SM57)</td><td></td></tr>
+    <tr><td class="n">5</td><td>Hi-hat</td><td>Condensador pequeno (tipo SM81)</td><td></td></tr>
+    <tr><td class="n">6–7</td><td>Overheads L e R</td><td>Par de condensadores</td><td>Pedestal girafa</td></tr>
+    <tr><td class="n">8</td><td>Baixo</td><td>DI ativa, saída do amplificador</td><td></td></tr>
+    <tr><td class="n">9–10</td><td>Guitarra, pedaleira L e R</td><td>2 DI, saídas balanceadas</td><td>Os 2 amplificadores no palco ficam sem microfone</td></tr>
+    <tr><td class="n">11</td><td>Violão da Di</td><td>DI ativa, captação do violão</td><td></td></tr>
+    <tr><td class="n">12</td><td>Voz da Di (principal)</td><td>Microfone de mão (tipo SM58 ou Beta 58)</td><td>Pedestal girafa</td></tr>
+    <tr><td class="n">13</td><td>Voz, guitarra</td><td>Microfone de voz (tipo SM58)</td><td>Pedestal girafa</td></tr>
+    <tr><td class="n">14</td><td>Voz, baixo</td><td>Microfone de voz (tipo SM58)</td><td>Pedestal girafa</td></tr>
+    <tr class="op"><td class="n">15–16</td><td>Teclado L e R (opcional)</td><td>2 DI</td><td>Só quando houver convidado</td></tr>
+  </table>
+  <div class="cols">
+    <div>
+      <h3>Backline que pedimos à produção</h3>
+      <ul>
+        <li>2 amplificadores de guitarra comuns, bons, em som limpo (tipo Fender Twin Reverb, Roland JC-120 ou equivalente). Recebem o L e o R da pedaleira. Se houver só 1, usamos o L.</li>
+        <li>1 amplificador de baixo, o que a casa tiver (combo, ou cabeçote com caixa).</li>
+        <li>Bateria completa: bumbo, caixa, 2 tons, surdo, ferragens e banco. Pratos e pedais: a combinar com o baterista.</li>
+        <li>1 suporte de teclado, com energia.</li>
+        <li>Pedestais de microfone: 5 tipo girafa e 2 baixos.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Palco e som</h3>
+      <ul>
+        <li>4 monitores de chão, em 4 mixagens separadas (M1 a M4). Fones in-ear também funcionam.</li>
+        <li>Mesa de som com no mínimo 16 canais, 4 vias de retorno e reverb.</li>
+        <li>Palco mínimo de 6 m de largura por 4 m de profundidade. Praticável de 2 × 2 m para a bateria, se houver.</li>
+        <li>Energia 110 V ou 220 V, com pontos perto de cada posição.</li>
+        <li>Montagem e passagem de som: cerca de 60 minutos, a combinar.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="aviso">Este rider é o padrão do quarteto. Se a estrutura da casa for diferente, é só avisar: a gente adapta o show ao palco.</div>
+  <div class="pe"><span>Rider técnico · Di Garrocini</span><a href="https://digarrocini.tiartes.com.br/#shows">digarrocini.tiartes.com.br/#shows</a></div>
+</section>
+<!--@/RIDER-->
+</body></html>

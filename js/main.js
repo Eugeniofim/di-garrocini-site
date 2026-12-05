@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { criarCena } from './scene.js';
 import { iniciarPlayer, bus } from './player.js';
 import { iniciarLivro } from './book.js';
+import { iniciarTarja } from './tarja.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -126,7 +127,10 @@ document.querySelectorAll('.tilt').forEach((c) => {
   c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
 });
 const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('in', e.isIntersecting)), { threshold: 0.18 });
-document.querySelectorAll('.tilt, .sobre, .painel, .cifras-topo, .livro-cena').forEach((n) => io.observe(n));
+document.querySelectorAll('.tilt, .sobre, .painel, .cifras-topo, .livro-cena, .reveal').forEach((n) => io.observe(n));
+
+// ---------- logo da Tarja Verde ----------
+const tarjaEl = $('#tarja-logo'); if (tarjaEl) iniciarTarja(tarjaEl, { reduzir });
 
 // ---------- vídeo da banda: só carrega do YouTube se a pessoa clicar ----------
 $('#video-bt').addEventListener('click', () => {

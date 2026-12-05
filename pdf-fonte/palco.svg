@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 610" class="palco-svg" role="img" aria-labelledby="palco-t palco-d">
 <title id="palco-t">Mapa de palco do quarteto de Di Garrocini</title>
-<desc id="palco-d">Visto de cima, com o público embaixo. Di Garrocini no centro, à frente, com voz e violão. Guitarra à esquerda com dois amplificadores limpos e a pedaleira em L e R. Baixo à direita com amplificador. Bateria ao fundo, no centro. Suporte de teclado opcional entre a bateria e o baixo. Quatro monitores de chão.</desc>
+<desc id="palco-d">Visto de cima, com o público embaixo. Di Garrocini no centro, à frente, com voz e violão. Guitarra do Raj à esquerda, com dois amplificadores limpos. Baixo do Eugênio à direita, com a pedaleira em L e R e um amplificador. Bateria ao fundo, no centro. Suporte de teclado opcional entre a bateria e o baixo. Quatro monitores de chão.</desc>
 <style>
 .palco-svg{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
 .palco-svg .p-pl{fill:var(--p-palco,#0b1a12);stroke:var(--p-ink,#eee6d2);stroke-width:1.6}
@@ -46,19 +46,20 @@
 <!-- GUITARRA (esquerda) -->
 <rect class="p-eq" x="86" y="108" width="74" height="58" rx="4"/><text class="p-mt" style="fill:var(--p-ink,#eee6d2)" x="123" y="141">AMP 1</text>
 <rect class="p-eq" x="176" y="108" width="74" height="58" rx="4"/><text class="p-mt" style="fill:var(--p-ink,#eee6d2)" x="213" y="141">AMP 2</text>
-<text class="p-tx p-ts p-c" x="168" y="96" style="font-size:10px">2 amps guitarra · limpos</text>
+<text class="p-tx p-ts p-c" x="168" y="96" style="font-size:10px">2 amps de guitarra · limpos</text>
 <circle class="p-ao" cx="205" cy="300" r="25"/><circle class="p-ac" cx="205" cy="300" r="7"/>
-<rect class="p-eq" x="148" y="352" width="116" height="30" rx="4"/><text class="p-mt" style="fill:var(--p-ink,#eee6d2)" x="206" y="372">PEDALEIRA L/R</text>
 <text class="p-tx p-tg p-c" x="205" y="248">Guitarra</text>
-<text class="p-tx p-ts p-c" x="205" y="265">Eugênio Fim</text>
+<text class="p-tx p-ts p-c" x="205" y="265">Raj</text>
 <circle class="p-ln" cx="262" cy="326" r="5"/><line class="p-ln" x1="262" y1="331" x2="262" y2="346"/>
 <text class="p-tx p-ts" x="272" y="330" style="font-size:10px">voz</text>
 
 <!-- BAIXO (direita) -->
 <rect class="p-eq" x="828" y="130" width="78" height="64" rx="4"/><text class="p-mt" style="fill:var(--p-ink,#eee6d2)" x="867" y="166">AMP BAIXO</text>
 <circle class="p-ao" cx="755" cy="300" r="25"/><circle class="p-ac" cx="755" cy="300" r="7"/>
-<rect class="p-eq" x="804" y="296" width="28" height="22" rx="3"/><text class="p-mt" style="fill:var(--p-ink,#eee6d2);font-size:10px" x="818" y="311">DI</text>
+<rect class="p-eq" x="697" y="352" width="116" height="30" rx="4"/><text class="p-mt" style="fill:var(--p-ink,#eee6d2)" x="755" y="372">PEDALEIRA L/R</text>
+<rect class="p-eq" x="804" y="292" width="40" height="22" rx="3"/><text class="p-mt" style="fill:var(--p-ink,#eee6d2);font-size:10px" x="824" y="307">2 DI</text>
 <text class="p-tx p-tg p-c" x="755" y="248">Baixo</text>
+<text class="p-tx p-ts p-c" x="755" y="265">Eugênio Fim</text>
 <circle class="p-ln" cx="700" cy="326" r="5"/><line class="p-ln" x1="700" y1="331" x2="700" y2="346"/>
 <text class="p-tx p-ts" x="654" y="330" style="font-size:10px">voz</text>
 

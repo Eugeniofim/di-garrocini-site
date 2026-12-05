@@ -180,6 +180,71 @@ void main(){ vec2 c=vUv-0.5; float d=length(c*vec2(1.0,1.25));
   ${FIM}
 }`;
 
+
+// ---------- logo da Tarja Verde em 3D ----------
+const HUE = /* glsl */ `
+vec3 hue(vec3 c, float a){
+  const mat3 toYIQ = mat3(.299,.596,.211, .587,-.274,-.523, .114,-.322,.312);
+  const mat3 toRGB = mat3(1.,1.,1., .956,-.272,-1.106, .621,-.647,1.703);
+  vec3 y = toYIQ*c; float cs=cos(a), sn=sin(a); y.yz = mat2(cs,-sn,sn,cs)*y.yz; return toRGB*y; }
+`;
+const LOGO_VERT = /* glsl */ `
+uniform sampler2D uMap; uniform float uTime, uDepth, uPira;
+varying vec2 vUv; varying float vH;
+float lm(vec2 uv){ return dot(texture2D(uMap, uv).rgb, vec3(.3,.59,.11)); }
+void main(){
+  vUv = uv;
+  float h = (lm(uv) + lm(uv+vec2(.004,0.)) + lm(uv-vec2(.004,0.)) + lm(uv+vec2(0.,.004)) + lm(uv-vec2(0.,.004))) / 5.0;
+  vec2 c = uv - .5; float r = length(c);
+  h *= 1.0 - smoothstep(.30, .47, r);
+  vH = h;
+  vec3 p = position;
+  p.z += h * uDepth;
+  p.z += sin(r*20. - uTime*2.2) * 0.05 * uPira;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+}`;
+const LOGO_FRAG = /* glsl */ `
+uniform sampler2D uMap; uniform float uTime, uPira, uFade, uBack;
+varying vec2 vUv; varying float vH;
+${NOISE}
+${HUE}
+void main(){
+  vec2 uv = vUv; vec2 c = uv - .5; float r = length(c);
+  vec2 fc = (uv - vec2(.5,.45)) / vec2(.15,.19);
+  float face = 1.0 - smoothstep(.85, 1.35, length(fc));
+  float tm = smoothstep(.07,.11,uv.x)*(1.-smoothstep(.89,.93,uv.x))*smoothstep(.585,.615,uv.y)*(1.-smoothstep(.80,.835,uv.y));
+  float w = (1.0-face) * (1.0 - smoothstep(.40,.46,r)) * (1.0 - .9*tm);
+  vec2 d = vec2(vn(uv*5.+uTime*.3)-.5, vn(uv*5.-uTime*.25+3.)-.5) * .022;
+  d.x += sin(uTime*.9 + uv.y*7.0) * .004;
+  uv += d * w;
+  vec2 dir = normalize(c + 1e-4);
+  uv += dir * sin(r*40. - uTime*3.) * .003 * uPira;
+  float ab = (.0015 + .010*uPira) * (.4 + r*2.);
+  vec3 col = vec3(texture2D(uMap, uv + dir*ab).r, texture2D(uMap, uv).g, texture2D(uMap, uv - dir*ab).b);
+  float l = dot(col, vec3(.3,.59,.11));
+  col = hue(col, uPira * (sin(uTime*.7 + r*6.) * 1.3 + uTime*.35));
+  col *= 1.0 + uPira * .45 * sin(uTime*2. + r*22.);
+  col += vec3(1.,.55,.2) * vH * .10 * (.5+.5*sin(uTime*1.3 + vH*9.));
+  float inRing = 1.0 - smoothstep(.462,.474,r);
+  float a = max(clamp(l*7., 0., 1.), inRing * uBack) * uFade;
+  gl_FragColor = vec4(max(col, 0.0), a);
+  ${FIM}
+}`;
+const ECO_FRAG = /* glsl */ `
+uniform sampler2D uMap; uniform float uTime, uI, uA;
+varying vec2 vUv;
+${HUE}
+void main(){
+  vec2 c = vUv - .5; float r = length(c);
+  vec3 col = texture2D(uMap, vUv).rgb; float l = dot(col, vec3(.3,.59,.11));
+  col = hue(col, uI*1.15 + uTime*.45);
+  float ring = smoothstep(.40,.47,r) * (1. - smoothstep(.47,.49,r));
+  float a = (l*.6 + ring*.7) * uA * (1.0 - smoothstep(.47,.5,r));
+  gl_FragColor = vec4(max(col,0.0) * a * 1.7, a);
+  ${FIM}
+}`;
+const ECO_VERT = /* glsl */ `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }`;
+
 // ---------- texturas desenhadas ----------
 function desenharPe(ctx, x, y, s, rot, cor) {
   ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = cor;
@@ -212,7 +277,7 @@ function texturaPegada() {
   const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
 }
 
-export function criarCena(canvas, { fotos, estreito, reduzir }) {
+export function criarCena(canvas, { fotos, logo, estreito, reduzir }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !estreito, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, estreito ? 1.5 : 1.75));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -307,6 +372,27 @@ export function criarCena(canvas, { fotos, estreito, reduzir }) {
   const luz = new THREE.Mesh(new THREE.PlaneGeometry(22, 16), new THREE.ShaderMaterial({ uniforms: gU, vertexShader: RETRATO_VERT, fragmentShader: GLOW_FRAG, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
   luz.position.set(0, 0.3, -21); scene.add(luz);
 
+
+  // ---- logo 3D: relevo + ecos em túnel ----
+  const logoG = new THREE.Group(); logoG.visible = false; scene.add(logoG);
+  const uL = { uMap: { value: logo || null }, uTime: { value: 0 }, uDepth: { value: 0.34 }, uPira: { value: 0.2 }, uFade: { value: 1 }, uBack: { value: 1 } };
+  const ecos = [];
+  if (logo) {
+    logo.colorSpace = THREE.SRGBColorSpace; logo.anisotropy = 4;
+    const seg2 = estreito ? 90 : 170;
+    const principal = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4, seg2, seg2),
+      new THREE.ShaderMaterial({ uniforms: uL, vertexShader: LOGO_VERT, fragmentShader: LOGO_FRAG, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+    principal.renderOrder = 10; logoG.add(principal);
+    const NE = estreito ? 4 : 7;
+    for (let i = 0; i < NE; i++) {
+      const u = { uMap: { value: logo }, uTime: { value: 0 }, uI: { value: i }, uA: { value: 0 } };
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 3.4),
+        new THREE.ShaderMaterial({ uniforms: u, vertexShader: ECO_VERT, fragmentShader: ECO_FRAG, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+      m.position.z = -0.28 * (i + 1); m.scale.setScalar(1 + 0.11 * (i + 1)); m.renderOrder = 9 - i;
+      logoG.add(m); ecos.push({ m, u });
+    }
+  }
+
   // ---- pós-processamento (só em tela grande) ----
   let composer = null, bloom = null;
   if (!estreito) {
@@ -358,7 +444,8 @@ export function criarCena(canvas, { fotos, estreito, reduzir }) {
     st.velS = damp(st.velS, e.vel, 6, dt);
     st.audio = damp(st.audio, e.audio, 10, dt);
 
-    const A = poseA(e.pA, st.mx, st.my), P = poseP();
+    const pO = seg(e.pA, 0.26, 1);                 // a viagem do disco começa depois do logo
+    const A = poseA(pO, st.mx, st.my), P = poseP();
     const k = e.k;
     const pz = { cx: st.mx * 0.15, cy: st.my * 0.1, cz: 5.2, rx: -0.1 + st.my * 0.05, ry: 0.2 + st.mx * 0.12, op: 1, pedra: 0.7 };
     const cx = lerp(A.cx, pz.cx, k), cy = lerp(A.cy, pz.cy, k), cz = lerp(A.cz, pz.cz, k);
@@ -366,12 +453,12 @@ export function criarCena(canvas, { fotos, estreito, reduzir }) {
     // olha para o disco antes da pedra; olha para a frente dentro do túnel
     const lz = lerp(0, cz - 6, A.tunel * (1 - k));
     alvo.set(0, 0, lz); camera.lookAt(alvo);
-    camera.rotateZ(Math.sin(e.pA * 7) * 0.025 * A.tunel * (1 - k));
+    camera.rotateZ(Math.sin(pO * 7) * 0.025 * A.tunel * (1 - k));
 
     disco.position.set(lerp(A.gx, P.gx, k), lerp(A.gy, P.gy, k), 0);
     disco.scale.setScalar(lerp(A.s, P.s, k));
     disco.rotation.set(lerp(A.rx, pz.rx, k), lerp(A.ry, pz.ry, k), 0);
-    const op = lerp(A.op, 1, k);
+    const op = lerp(A.op, 1, k) * sm(seg(e.pA, 0.14, 0.27));   // o disco só aparece quando o logo voa
     disco.visible = op > 0.01;
     uVinil.uOpacity.value = op; uPedra.uOpacity.value = op;
     lado.material.opacity = op; verso.material.opacity = op;
@@ -380,7 +467,7 @@ export function criarCena(canvas, { fotos, estreito, reduzir }) {
     const alvoW = e.tocando ? 2.4 : 0.16;
     st.omega = damp(st.omega, alvoW, e.tocando ? 1.6 : 0.9, dt);
     st.rot += st.omega * dt * (reduzir ? 0.25 : 1);
-    const rotTotal = st.rot + e.pA * 5.0 * (1 - k);
+    const rotTotal = st.rot + pO * 5.0 * (1 - k);
     vinil.rotation.z = rotTotal; pedra.rotation.z = rotTotal; verso.rotation.z = -rotTotal;
     uVinil.uRot.value = rotTotal; uVinil.uTime.value = st.tempo; uPedra.uTime.value = st.tempo;
     uVinil.uAudio.value = st.audio; uPedra.uAudio.value = st.audio;
@@ -402,8 +489,26 @@ export function criarCena(canvas, { fotos, estreito, reduzir }) {
     braco.position.z = lerp(0.2, 0.052, sm(st.braco));
     led.visible = st.braco > 0.6;
 
+
+    // logo: pira com a rolagem, voa em direção à câmera e deixa o disco aparecer
+    logoG.visible = !!logo && e.pA < 0.3 && k < 0.5;
+    if (logoG.visible) {
+      const tL = seg(e.pA, 0.10, 0.27);
+      const pira = 0.22 + 0.78 * sm(seg(e.pA, 0.0, 0.2)) + st.audio * 0.3;
+      logoG.position.set(0, 0.28 - tL * 0.25, lerp(0.7, 4.7, tL * tL));
+      logoG.rotation.set(st.my * 0.28 + e.pA * 0.9, st.mx * 0.4 + Math.sin(st.tempo * 0.35) * 0.12, tL * 3.6 + e.pA * 1.3 + Math.sin(st.tempo * 0.25) * 0.04);
+      logoG.scale.setScalar(W / H < 1 ? clamp((W / H) * 0.98, 0.4, 1) : 1);   // celular em pé: cabe na largura
+      const fade = 1 - sm(seg(tL, 0.78, 1));
+      uL.uTime.value = st.tempo; uL.uPira.value = pira; uL.uFade.value = fade;
+      uL.uBack.value = 1 - sm(seg(e.pA, 0.12, 0.24)); uL.uDepth.value = 0.34 + tL * 0.25;
+      ecos.forEach(({ m, u }, i) => {
+        u.uTime.value = st.tempo; u.uA.value = fade * (0.2 + pira * 0.55) / (1 + i * 0.32);
+        m.rotation.z = (i + 1) * 0.12 * (Math.sin(st.tempo * 0.4 + i) * 0.8 + e.pA * 7);
+      });
+    }
+
     // retratos, pegadas, partículas
-    const showT = 1 - k, showR = showT * sm(seg(e.pA, 0.38, 0.56));
+    const showT = 1 - k, showR = showT * sm(seg(pO, 0.38, 0.56));
     retratos.forEach(({ u }) => { u.uTime.value = st.tempo; u.uShow.value = showR; u.uCamZ.value = cz; u.uVel.value = clamp(st.velS * 0.0005, -0.45, 0.45); });
     pegU.uCamZ.value = cz; pegU.uShow.value = showT; pegU.uTime.value = st.tempo;
     vgU.uTime.value = st.tempo; vgU.uShow.value = lerp(1, 0.55, k) * (1 - e.dim * 0.5); vgU.uAudio.value = st.audio;

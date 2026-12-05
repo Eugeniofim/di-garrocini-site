@@ -71,7 +71,7 @@ h2 em, h3 em, .sobre em { font-style: italic; color: var(--fucsia); }
 .bt[hidden] { display: none; }
 
 /* ---------- 1. abertura ---------- */
-.abertura { height: 640vh; position: relative; }
+.abertura { height: 580vh; position: relative; }
 .fixo { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .a-titulo { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 5vw; will-change: transform, opacity; }
 .a-nome { font-family: var(--mono); font-size: clamp(.68rem, 1.4vw, .9rem); letter-spacing: .6em; text-transform: uppercase; color: var(--liquen); margin-bottom: 2.2vh; padding-left: .6em; opacity: 0; transition: opacity 1.4s .3s; }

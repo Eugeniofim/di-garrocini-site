@@ -65,25 +65,14 @@ const el = {
 };
 const flash = document.createElement('div'); flash.className = 'flash'; $('.abertura .fixo').appendChild(flash);
 // letras do título
-$('.a-capa').querySelectorAll('span').forEach((s) => { s.innerHTML = [...s.textContent].map((c, i) => `<i style="--d:${i}">${c === ' ' ? '&nbsp;' : c}</i>`).join(''); });
 $('.a-h1').querySelectorAll('span').forEach((s) => { s.innerHTML = [...s.textContent].map((c, i) => `<i style="--d:${i}">${c === ' ' ? '&nbsp;' : c}</i>`).join(''); });
 
-function textoAbertura(pRaw) {
-  const p = seg(pRaw, 0.26, 1);                    // viagem do disco e do túnel (começa depois do logo)
-  // capa: os dois nomes escorregam em sentidos opostos e somem quando o logo voa
-  const cs = sm(seg(pRaw, 0.0, 0.2));
-  const c1 = $('.a-capa .c1'), c2 = $('.a-capa .c2'), capa = $('.a-capa');
-  capa.style.opacity = 1 - sm(seg(pRaw, 0.14, 0.24));
-  c1.style.transform = `translate3d(${cs * 22}vw,${-cs * 6}vh,0) scale(${1 + cs * 0.12})`;
-  c2.style.transform = `translate3d(${-cs * 22}vw,${cs * 6}vh,0) scale(${1 + cs * 0.12})`;
-  const cb = sm(seg(pRaw, 0.1, 0.22)) * 14; c1.style.filter = cb > 0.2 ? `blur(${cb}px)` : ''; c2.style.filter = `${cb > 0.2 ? `blur(${cb}px) ` : ''}drop-shadow(0 0 30px rgba(5,11,8,.9))`;
-  // título "Pegadas na Trilha": aparece sobre o disco e sai antes da pedra
-  const ent = sm(seg(pRaw, 0.245, 0.31)), sai = sm(seg(pRaw, 0.38, 0.49));
-  const vis = ent * (1 - sai);
-  el.tit.style.opacity = vis;
-  el.tit.style.transform = `translate3d(0,${(1 - ent) * 40 - sai * 70}px,0) scale(${1 + sai * 0.1})`;
+function textoAbertura(p) {
+  const sai = sm(seg(p, 0.02, 0.17));
+  el.tit.style.opacity = 1 - sai;
+  el.tit.style.transform = `translate3d(0,${-sai * 70}px,0) scale(${1 + sai * 0.1})`;
   el.tit.style.filter = sai > 0.01 ? `blur(${sai * 14}px)` : '';
-  el.cue.style.opacity = 1 - seg(pRaw, 0.01, 0.06);
+  el.cue.style.opacity = 1 - seg(p, 0.01, 0.06);
   const f = sm(seg(p, 0.23, 0.3)) * (1 - sm(seg(p, 0.4, 0.47)));
   el.frase.style.opacity = f; el.frase.style.transform = `translate3d(0,${(1 - f) * 30}px,0)`; el.frase.style.letterSpacing = `${0.02 + (1 - f) * 0.1}em`;
   flash.style.opacity = sino(seg(p, 0.5, 0.62)) * 0.85;

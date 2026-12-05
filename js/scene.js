@@ -217,6 +217,7 @@ void main(){
   vec2 d = vec2(vn(uv*5.+uTime*.3)-.5, vn(uv*5.-uTime*.25+3.)-.5) * .022;
   d.x += sin(uTime*.9 + uv.y*7.0) * .004;
   uv += d * w;
+  uv.x -= sin(uTime*1.2) * .03 * tm * (.35 + uPira);
   vec2 dir = normalize(c + 1e-4);
   uv += dir * sin(r*40. - uTime*3.) * .003 * uPira;
   float ab = (.0015 + .010*uPira) * (.4 + r*2.);
@@ -444,7 +445,7 @@ export function criarCena(canvas, { fotos, logo, estreito, reduzir }) {
     st.velS = damp(st.velS, e.vel, 6, dt);
     st.audio = damp(st.audio, e.audio, 10, dt);
 
-    const pO = seg(e.pA, 0.26, 1);                 // a viagem do disco começa depois do logo
+    const pO = e.pA;
     const A = poseA(pO, st.mx, st.my), P = poseP();
     const k = e.k;
     const pz = { cx: st.mx * 0.15, cy: st.my * 0.1, cz: 5.2, rx: -0.1 + st.my * 0.05, ry: 0.2 + st.mx * 0.12, op: 1, pedra: 0.7 };
@@ -458,7 +459,7 @@ export function criarCena(canvas, { fotos, logo, estreito, reduzir }) {
     disco.position.set(lerp(A.gx, P.gx, k), lerp(A.gy, P.gy, k), 0);
     disco.scale.setScalar(lerp(A.s, P.s, k));
     disco.rotation.set(lerp(A.rx, pz.rx, k), lerp(A.ry, pz.ry, k), 0);
-    const op = lerp(A.op, 1, k) * sm(seg(e.pA, 0.14, 0.27));   // o disco só aparece quando o logo voa
+    const op = lerp(A.op, 1, k);
     disco.visible = op > 0.01;
     uVinil.uOpacity.value = op; uPedra.uOpacity.value = op;
     lado.material.opacity = op; verso.material.opacity = op;
@@ -490,20 +491,18 @@ export function criarCena(canvas, { fotos, logo, estreito, reduzir }) {
     led.visible = st.braco > 0.6;
 
 
-    // logo: pira com a rolagem, voa em direção à câmera e deixa o disco aparecer
-    logoG.visible = !!logo && e.pA < 0.3 && k < 0.5;
+    // logo da Tarja Verde: clímax no fim da trilha, depois das fotos da Di
+    logoG.visible = !!logo && pO > 0.5 && k < 0.5;
     if (logoG.visible) {
-      const tL = seg(e.pA, 0.10, 0.27);
-      const pira = 0.22 + 0.78 * sm(seg(e.pA, 0.0, 0.2)) + st.audio * 0.3;
-      logoG.position.set(0, 0.28 - tL * 0.25, lerp(0.7, 4.7, tL * tL));
-      logoG.rotation.set(st.my * 0.28 + e.pA * 0.9, st.mx * 0.4 + Math.sin(st.tempo * 0.35) * 0.12, tL * 3.6 + e.pA * 1.3 + Math.sin(st.tempo * 0.25) * 0.04);
-      logoG.scale.setScalar(W / H < 1 ? clamp((W / H) * 0.98, 0.4, 1) : 1);   // celular em pé: cabe na largura
-      const fade = 1 - sm(seg(tL, 0.78, 1));
-      uL.uTime.value = st.tempo; uL.uPira.value = pira; uL.uFade.value = fade;
-      uL.uBack.value = 1 - sm(seg(e.pA, 0.12, 0.24)); uL.uDepth.value = 0.34 + tL * 0.25;
+      const chega = sm(seg(pO, 0.62, 0.86)), perto = sm(seg(pO, 0.74, 1));
+      const pira = 0.25 + 0.75 * perto + st.audio * 0.3;
+      logoG.position.set(Math.sin(st.tempo * 0.4) * 0.08, 0.15 + Math.sin(st.tempo * 0.55) * 0.06, -17.4);
+      logoG.rotation.set(st.my * 0.25, st.mx * 0.4 + Math.sin(st.tempo * 0.3) * 0.18, Math.sin(st.tempo * 0.22) * 0.12 + perto * 0.5);
+      logoG.scale.setScalar((W / H < 1 ? clamp((W / H) * 1.35, 0.55, 1) : 1) * 0.98);
+      uL.uTime.value = st.tempo; uL.uPira.value = pira; uL.uFade.value = chega; uL.uBack.value = 0; uL.uDepth.value = 0.5;
       ecos.forEach(({ m, u }, i) => {
-        u.uTime.value = st.tempo; u.uA.value = fade * (0.2 + pira * 0.55) / (1 + i * 0.32);
-        m.rotation.z = (i + 1) * 0.12 * (Math.sin(st.tempo * 0.4 + i) * 0.8 + e.pA * 7);
+        u.uTime.value = st.tempo; u.uA.value = chega * (0.25 + pira * 0.6) / (1 + i * 0.3);
+        m.rotation.z = (i + 1) * 0.14 * Math.sin(st.tempo * 0.35 + i * 0.7) + perto * (i + 1) * 0.35;
       });
     }
 
